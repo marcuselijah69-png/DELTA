@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Installer</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      margin-top: 50px;
+      background: #111;
+      color: white;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 18px;
+      cursor: pointer;
+      background: limegreen;
+      border: none;
+      border-radius: 8px;
+    }
+
+    #barBox {
+      width: 300px;
+      height: 25px;
+      border: 2px solid white;
+      margin: 20px auto;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    #bar {
+      width: 0%;
+      height: 100%;
+      background: limegreen;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>Delta Installer</h1>
+<button id="startBtn">Start Installation</button>
+
+<div id="installer" style="display:none;">
+  <p id="status">Preparing...</p>
+
+  <div id="barBox">
+    <div id="bar"></div>
+  </div>
+
+  <p id="percent">0%</p>
+</div>
+
+<script>
+const btn = document.getElementById("startBtn");
+const installer = document.getElementById("installer");
+const bar = document.getElementById("bar");
+const percent = document.getElementById("percent");
+const statusText = document.getElementById("status");
+
+btn.addEventListener("click", function() {
+  btn.style.display = "none";
+  installer.style.display = "block";
+
+  let progress = 0;
+
+  const interval = setInterval(() => {
+    progress++;
+
+    bar.style.width = progress + "%";
+    percent.textContent = progress + "%";
+
+    if (progress < 30) {
+      statusText.textContent = "Downloading files...";
+    } else if (progress < 70) {
+      statusText.textContent = "Installing...";
+    } else if (progress < 100) {
+      statusText.textContent = "Finalizing...";
+    }
+
+    if (progress >= 100) {
+      clearInterval(interval);
+      statusText.textContent = "Installation Complete ✅";
+
+      setTimeout(() => {
+        window.location.href = "https://www.mediafire.com/file/t74las23x0v8wrf/Delta+Executor+v2.714.1096+APK+(AllExecutor.com).apk/file";
+      }, 1500);
+    }
+
+  }, 50);
+});
+</script>
+
+</body>
+</html>
