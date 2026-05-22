@@ -1,96 +1,74 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Installer</title>
-  <style>
-    body {
-      font-family: Arial;
-      text-align: center;
-      margin-top: 50px;
-      background: #111;
-      color: white;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Download App</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #0f0f12;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
 
-    button {
-      padding: 12px 25px;
-      font-size: 18px;
-      cursor: pointer;
-      background: limegreen;
-      border: none;
-      border-radius: 8px;
-    }
+        .card {
+            background-color: #17171c;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+            text-align: center;
+            width: 100%;
+            max-width: 380px;
+            border: 1px solid #23232a;
+        }
 
-    #barBox {
-      width: 300px;
-      height: 25px;
-      border: 2px solid white;
-      margin: 20px auto;
-      border-radius: 10px;
-      overflow: hidden;
-    }
+        .title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: #4facfe;
+        }
 
-    #bar {
-      width: 0%;
-      height: 100%;
-      background: limegreen;
-    }
-  </style>
+        .subtitle {
+            font-size: 15px;
+            color: #707080;
+            margin-bottom: 32px;
+        }
+
+        .download-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #00ca4e 0%, #00a841 100%);
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            padding: 14px 0;
+            width: 100%;
+            border-radius: 8px;
+            transition: opacity 0.2s ease, transform 0.1s ease;
+            box-shadow: 0 4px 15px rgba(0, 202, 78, 0.25);
+        }
+
+        .download-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+    </style>
 </head>
-
 <body>
 
-<h1>Delta Installer</h1>
-<button id="startBtn">Start Installation</button>
-
-<div id="installer" style="display:none;">
-  <p id="status">Preparing...</p>
-
-  <div id="barBox">
-    <div id="bar"></div>
-  </div>
-
-  <p id="percent">0%</p>
-</div>
-
-<script>
-const btn = document.getElementById("startBtn");
-const installer = document.getElementById("installer");
-const bar = document.getElementById("bar");
-const percent = document.getElementById("percent");
-const statusText = document.getElementById("status");
-
-btn.addEventListener("click", function() {
-  btn.style.display = "none";
-  installer.style.display = "block";
-
-  let progress = 0;
-
-  const interval = setInterval(() => {
-    progress++;
-
-    bar.style.width = progress + "%";
-    percent.textContent = progress + "%";
-
-    if (progress < 30) {
-      statusText.textContent = "Downloading files...";
-    } else if (progress < 70) {
-      statusText.textContent = "Installing...";
-    } else if (progress < 100) {
-      statusText.textContent = "Finalizing...";
-    }
-
-    if (progress >= 100) {
-      clearInterval(interval);
-      statusText.textContent = "Installation Complete ✅";
-
-      setTimeout(() => {
-        window.location.href = "https://www.mediafire.com/file/t74las23x0v8wrf/Delta+Executor+v2.714.1096+APK+(AllExecutor.com).apk/file";
-      }, 1500);
-    }
-
-  }, 50);
-});
-</script>
+    <div class="card">
+        <div class="title">Application Installer</div>
+        <p class="subtitle">Install Now to get started</p>
+        
+        <!-- Replace the text inside href="" with your copied direct link -->
+        <a href="https://www.mediafire.com/file/d6klr89or757kpx/Delta+Executor+v721.1108+APK+(AllExecutor.com).apk/file" download class="download-btn">Install Now</a>
+    </div>
 
 </body>
 </html>
