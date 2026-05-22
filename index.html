@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Download App</title>
+    <title>Unlock Application Download</title>
     <style>
-        /* Modern, clean layout initialization */
+        /* Modern UI Resets */
         * {
             box-sizing: border-box;
             margin: 0;
@@ -14,42 +14,46 @@
 
         body {
             font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
-            background-color: #08080c; /* Deep rich dark background */
+            background-color: #08080c;
             background-image: radial-gradient(circle at 50% 50%, #141526 0%, #08080c 100%);
             color: #ffffff;
             display: flex;
             justify-content: center;
             align-items: center;
             height: 100vh;
+            overflow: hidden;
         }
 
-        /* Upgraded premium card container */
+        /* Glassmorphism Card Container */
         .card {
             background-color: rgba(23, 23, 32, 0.85);
             backdrop-filter: blur(12px);
-            padding: 45px 35px;
+            padding: 40px 30px;
             border-radius: 24px;
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 
-                        0 0 40px rgba(79, 172, 254, 0.1);
+                        0 0 40px rgba(79, 172, 254, 0.05);
             text-align: center;
             width: 100%;
             max-width: 400px;
             border: 1px solid rgba(255, 255, 255, 0.05);
-            transition: transform 0.3s ease;
         }
 
-        /* Decorative glowing app icon placeholder */
+        /* Logo/Icon Graphic Layout */
         .app-icon {
-            width: 70px;
-            height: 70px;
-            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-            border-radius: 18px;
-            margin: 0 auto 24px auto;
-            box-shadow: 0 8px 25px rgba(0, 242, 254, 0.3);
+            width: 75px;
+            height: 75px;
+            background: linear-gradient(135deg, #ff0055 0%, #7a00ff 100%);
+            border-radius: 20px;
+            margin: 0 auto 20px auto;
+            box-shadow: 0 8px 25px rgba(122, 0, 255, 0.3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 32px;
         }
 
         .title {
-            font-size: 26px;
+            font-size: 24px;
             font-weight: 800;
             margin-bottom: 8px;
             letter-spacing: -0.5px;
@@ -60,54 +64,153 @@
 
         .subtitle {
             font-size: 14px;
-            color: #6b7280;
-            margin-bottom: 35px;
+            color: #71717a;
+            margin-bottom: 30px;
+            line-height: 1.4;
         }
 
-        /* High-performance animated action button */
-        .download-btn {
-            display: block;
-            background: linear-gradient(135deg, #00ca4e 0%, #009e3d 100%);
-            color: #ffffff;
+        /* Action Buttons Core Layout */
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 16px 0;
             font-size: 16px;
             font-weight: 700;
             text-decoration: none;
-            padding: 16px 0;
-            width: 100%;
             border-radius: 14px;
-            box-shadow: 0 6px 20px rgba(0, 202, 78, 0.3);
             cursor: pointer;
-            
-            /* Smooth spring transitions for mouse hovering and scaling */
             transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1), 
                         box-shadow 0.2s ease, 
-                        filter 0.2s ease;
+                        background 0.2s ease,
+                        opacity 0.2s ease;
+            border: none;
+            outline: none;
         }
 
-        /* Hover Feedback: Slight raise and brighter glow */
-        .download-btn:hover {
-            filter: brightness(1.1);
+        /* Task Action Style (YouTube Red) */
+        .task-btn {
+            background: linear-gradient(135deg, #ff0040 0%, #b3002d 100%);
+            color: #ffffff;
+            box-shadow: 0 6px 20px rgba(255, 0, 64, 0.25);
+            margin-bottom: 16px;
+        }
+
+        .task-btn:hover {
+            background: linear-gradient(135deg, #ff1a53 0%, #cc0033 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255, 0, 64, 0.4);
+        }
+
+        /* Target Download Button Style (Locked State Default) */
+        .download-btn {
+            background: #1c1c24;
+            color: #4b4b54;
+            border: 1px solid #27273a;
+            pointer-events: none; /* Clicking is completely blocked initially */
+            box-shadow: none;
+        }
+
+        /* Target Download Button Style (Active State) */
+        .download-btn.unlocked {
+            background: linear-gradient(135deg, #00ca4e 0%, #009e3d 100%);
+            color: #ffffff;
+            pointer-events: auto; /* Active clicking */
+            border: none;
+            box-shadow: 0 6px 20px rgba(0, 202, 78, 0.3);
+            animation: pulseGlow 2s infinite;
+        }
+
+        .download-btn.unlocked:hover {
+            background: linear-gradient(135deg, #1ae66b 0%, #00b345 100%);
             transform: translateY(-2px);
             box-shadow: 0 10px 25px rgba(0, 202, 78, 0.45);
         }
 
-        /* Click Animation: Shrinks down noticeably when physically pressed */
-        .download-btn:active {
-            transform: scale(0.95) translateY(1px);
-            box-shadow: 0 4px 10px rgba(0, 202, 78, 0.2);
+        /* Press Click Animations */
+        .btn:active {
+            transform: scale(0.96) translateY(1px) !important;
+        }
+
+        /* Task Completed Indicator styling */
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #ff0040;
+            border-radius: 50%;
+            margin-right: 10px;
+            display: inline-block;
+            transition: background-color 0.3s ease;
+        }
+
+        .status-dot.done {
+            background-color: #00ca4e;
+            box-shadow: 0 0 10px #00ca4e;
+        }
+
+        /* Pulsing light effect for final download button */
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 6px 20px rgba(0, 202, 78, 0.3); }
+            50% { box-shadow: 0 6px 30px rgba(0, 202, 78, 0.6); }
+            100% { box-shadow: 0 6px 20px rgba(0, 202, 78, 0.3); }
         }
     </style>
 </head>
 <body>
 
     <div class="card">
-        <div class="app-icon"></div>
-        <div class="title">Application Installer</div>
-        <p class="subtitle">Install Now to get started</p>
+        <div class="app-icon">📥</div>
+        <div class="title">Complete Steps</div>
+        <p class="subtitle">Subscribe to the channel below to unlock your direct file download setup.</p>
         
-        <!-- Put your extracted direct file URL inside the href="" -->
-        <a href="https://www.mediafire.com/file/d6klr89or757kpx/Delta+Executor+v721.1108+APK+(AllExecutor.com).apk/file" class="download-btn">Install Now</a>
+        <!-- Step 1: The Gateway Interaction Button (Now Linked to @deltartreal) -->
+        <a href="https://www.youtube.com/@deltartreal?sub_confirmation=1" 
+           target="_blank" 
+           id="taskButton" 
+           class="btn task-btn">
+            <span id="dot" class="status-dot"></span>
+            <span id="taskText">Subscribe to Unlock</span>
+        </a>
+
+        <!-- Step 2: Final Download Deliverable Target (Initially Locked) -->
+        <!-- Make sure to change YOUR_DIRECT_DOWNLOAD_URL_HERE to your direct storage file link -->
+        <a href="YOUR_DIRECT_DOWNLOAD_URL_HERE" 
+           id="downloadButton" 
+           class="btn download-btn">
+            Locked
+        </a>
     </div>
+
+    <script>
+        const taskButton = document.getElementById('taskButton');
+        const downloadButton = document.getElementById('downloadButton');
+        const statusDot = document.getElementById('dot');
+        const taskText = document.getElementById('taskText');
+
+        let stepCompleted = false;
+
+        taskButton.addEventListener('click', function() {
+            if (!stepCompleted) {
+                // Change task text to indicate processing
+                taskText.textContent = "Verifying Action...";
+                
+                // Set a 4-second confirmation buffer while user is on YouTube
+                setTimeout(function() {
+                    stepCompleted = true;
+                    
+                    // Update Task button layout to Success state
+                    statusDot.classList.add('done');
+                    taskText.textContent = "Step Completed";
+                    taskButton.style.opacity = "0.6";
+                    
+                    // Unlock the target application download button completely
+                    downloadButton.classList.add('unlocked');
+                    downloadButton.textContent = "Download Now";
+                }, 4000); 
+            }
+        });
+    </script>
 
 </body>
 </html>
